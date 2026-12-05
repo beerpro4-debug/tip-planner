@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unpack bundle
-        run: unzip -q tip-bundle.zip -d bundle
+        run: git fetch -q --unshallow || true; f=$(git log -1 --name-only --format= -- '*.zip' | grep . | head -1); [ -n "$f" ] || f=$(ls *.zip | tail -1); echo "Using $f"; unzip -q "$f" -d bundle
       - uses: actions/setup-node@v4
         with:
           node-version: 24
